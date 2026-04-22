@@ -1,0 +1,46 @@
+{
+  "name": "@bridgechat/desktop",
+  "version": "0.1.0",
+  "description": "BridgeChat Desktop App",
+  "author": "BridgeChat",
+  "main": "src/main.js",
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter @bridgechat/web dev\" \"wait-on http://localhost:3000 && electron .\"",
+    "build": "pnpm --filter @bridgechat/web build && electron-builder",
+    "pack": "electron-builder --dir"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.0.0",
+    "wait-on": "^8.0.0"
+  },
+  "build": {
+    "appId": "com.bridgechat.app",
+    "productName": "BridgeChat",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist",
+        "to": "web"
+      }
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}

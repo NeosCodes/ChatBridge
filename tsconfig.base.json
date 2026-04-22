@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      "@bridgechat/crypto": ["./packages/crypto/src/index.ts"],
+      "@bridgechat/shared": ["./packages/shared/src/index.ts"],
+      "@bridgechat/network": ["./packages/network/src/index.ts"],
+      "@bridgechat/app": ["./packages/app/src/index.ts"],
+      "@bridgechat/ui": ["./packages/ui/src/index.ts"]
+    }
+  }
+}

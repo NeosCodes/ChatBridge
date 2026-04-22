@@ -1,0 +1,16 @@
+{
+  "name": "bridgechat",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "test": "vitest",
+    "test:run": "vitest run",
+    "build": "tsc -b",
+    "dev:web": "pnpm --filter @bridgechat/web dev",
+    "dev:desktop": "pnpm --filter @bridgechat/desktop dev"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}
